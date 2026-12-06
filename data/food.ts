@@ -1,19 +1,5 @@
-import { Category } from "@/types/menu";
+import type { MenuItem } from "@/types/menu";
 import { categories } from "./categories";
-import { Size } from "@/types/menu";
-
-export type MenuItemBase = {
-  id: string;
-  name: string;
-  allergen?: number[];
-  description?: string;
-  category: Category;
-};
-
-type PricedItem = MenuItemBase & { price: number; size?: never };
-type SizedItem = MenuItemBase & { size: Size; price?: never };
-
-export type MenuItem = PricedItem | SizedItem;
 
 export const menuItems: MenuItem[] = [
   {
@@ -21,26 +7,36 @@ export const menuItems: MenuItem[] = [
     name: "PEPERONI CON GJIZË",
     price: 7.5,
     allergen: [7],
-    description:
-      "Una base ricca di ricotta e panna amalgamate con formaggio tipico, sormontata da peperoni dolci arrostiti e spezie.",
+    vegetarian: true,
+    description: "Ricotta e panna amalgamate con formaggio tipico e peperoni dolci arrostiti.",
     category: categories.antipasti,
   },
   {
     id: "ant-02",
-    name: "PEPERONI ME KAJMAK",
-    price: 8.0,
+    name: "PEPERONI CON KAJMAK",
+    price: 8,
     allergen: [7],
-    description:
-      "Una base ricca di Philadelphia e panna amalgamata, sormontata da peperoni dolci arrostiti e spezie. La nostra crema leggermente sapida.",
+    vegetarian: true,
+    description: "Ricotta e panna con Philadelphia amalgamate con peperoni dolci arrostiti.",
     category: categories.antipasti,
   },
   {
     id: "ant-03",
     name: "FLIJA",
     price: 8.5,
-    allergen: [1, 3, 7],
+    allergen: [1, 7],
+    vegetarian: true,
     description:
-      "La regina della tavola. Decine di strati sottili di pastella, spennellati con crema yogurt e cotti lentamente fino a diventare dorati e soffici. Con yogurt bianco e un mix di sottaceti.",
+      "Strati sottili di pastella, spennellati con crema di yogurt e spezie. Accompagnata da yogurt bianco e mix di sottaceti.",
+    category: categories.antipasti,
+  },
+  {
+    id: "ant-07",
+    name: "POGAQE (PANE TRADIZIONALE)",
+    price: 7,
+    allergen: [1, 7],
+    vegetarian: true,
+    description: "Pane tradizionale servito con Gjizë, Ajvar e Salsa Nadi.",
     category: categories.antipasti,
   },
   {
@@ -48,224 +44,216 @@ export const menuItems: MenuItem[] = [
     name: "TARATOR",
     price: 5.5,
     allergen: [7],
-    description:
-      "Condimento fresco e saporito, una zuppa fredda e densa a base di yogurt, arricchita da cetrioli, aglio e profumato aneto. Ideale per resettare il palato.",
+    vegetarian: true,
+    description: "Zuppa fredda con yogurt, cetrioli, aglio e aneto.",
     category: categories.antipasti,
   },
   {
     id: "ant-05",
     name: "BRUSCHETTA NADI",
     price: 7.5,
-    allergen: [1, 7],
+    allergen: [1, 6, 7, 8, 9, 10],
     description:
-      "Croccantezza e contrasti: fette di pane tostato condite con peperoni dolci, l'intensità dell'Ajvar e la morbidezza del Gjizë.",
+      "Fette di pane tostato accompagnate da peperoni con Gjizë, salsa Ajvar, Qebapa, Suxhuk e prosciutto affumicato di manzo.",
     category: categories.antipasti,
   },
   {
     id: "ant-06",
     name: "L'ORTO E IL PASCOLO (TURSHI)",
     price: 6.5,
-    allergen: [7, 12],
-    description:
-      "Un incontro di contrasti: le nostre verdure sottaceti si accompagnano al carattere dei formaggi tipici.",
-    category: categories.antipasti,
-  },
-  {
-    id: "ant-07",
-    name: "POGAQE (PANE TRADIZIONALE)",
-    price: 7.0,
-    allergen: [1, 7],
-    description:
-      "Pane tipico della tradizione, dalla consistenza soffice e crosta dorata. Portato in tavola ancora caldo, è pensato per essere spezzato e gustato insieme a Gjizë, Ajvar e Salsa Nadi.",
+    allergen: [7],
+    vegetarian: true,
+    description: "Verdure sottaceto accompagnate da formaggi tipici.",
     category: categories.antipasti,
   },
   {
     id: "ant-08",
-    name: "SOFRA NADI (ANTIPASTO PER DUE PERSONE)",
-    price: 14.0,
-    allergen: [1, 3, 7, 12],
+    name: "ANTIPASTO NADI (PER DUE PERSONE)",
+    price: 15,
+    allergen: [1, 6, 7, 8, 9, 10],
     description:
-      "La nostra accoglienza più autentica in un unico, grande assaggio: dalla Pite croccante alla Flija morbida e dorata, fino alla bruschetta fragrante e alla Pogaqe soffice e dorata. Una danza di consistenze accompagnata dal cuore della nostra dispensa: Ajvar, Gjizë, salsa Nadi, sott'aceti, yogurt e formaggi tipici. Tutto il calore della nostra terra in un solo racconto.",
+      "Pensato per essere condiviso per due: un tagliere che racchiude le nostre specialità: Pite, Flija, Bruschette Nadi e Pogaqe. Accompagnato da Ajvar, Gjizë, Salsa Nadi, formaggi e sottaceti tipici.",
     category: categories.antipasti,
   },
 
   {
     id: "gri-01",
-    name: "NADI GRILL MIX (L'ESSENZA DEL VILLAGGIO)",
-    price: 18.0,
-    allergen: [1, 7, 9, 12],
+    name: "NADI GRILL MIX",
+    price: 18,
+    allergen: [1, 6, 7, 8, 9, 10],
+    frozen: true,
     description:
-      "Un viaggio completo tra i sapori della nostra terra: 5 succosi Qebapa artigianali, suxhuk, Vishlle e filetto di pollo. Il piatto della festa, servito con patate fritte e salsa Ajvar.",
+      "5 Qebapa/Cevapcici artigianali, Suxhuk, Virshlle e petto di pollo serviti con patate fritte e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-02",
-    name: "QEBAPA / CEVAPCICI (7 PEZZI - 210G)",
-    price: 11.5,
-    allergen: [1, 9],
+    name: "QEBAPA / CEVAPCICI",
+    size: {
+      id: "sz-gri-02",
+      sizes: [
+        { label: "PORZIONE DA 7 PZ", price: 11.5 },
+        { label: "PORZIONE DA 10 PZ", price: 14.5 },
+      ],
+    },
+    allergen: [1, 6, 7, 9, 10],
     description:
-      "Polpette cilindriche di carne di manzo, speziate secondo tradizione e lavorate a mano. Succose e dal profumo irresistibile, sono il cuore pulsante della nostra cucina. Servite con salsa Ajvar.",
-    category: categories.griglia,
-  },
-  {
-    id: "gri-03",
-    name: "QEBAPA / CEVAPCICI (10 PEZZI - 300G)",
-    price: 14.5,
-    allergen: [1, 9],
-    description:
-      "Polpette cilindriche di carne di manzo, speziate secondo tradizione e lavorate a mano. Succose e dal profumo irresistibile, sono il cuore pulsante della nostra cucina. Servite con salsa Ajvar.",
+      "Salsiccette tradizionali preparate artigianalmente, con due tagli selezionati di carne di manzo. Accompagnate da insalata di cappuccio e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-04",
-    name: "SALSICCIA DI CASA (SUXHUK - IL SAPORE ANTICO)",
+    name: "SALSICCIA DI CASA (SUXHUK)",
     price: 13.5,
-    allergen: [9, 12],
+    allergen: [1, 8, 9, 10],
     description:
-      "Salsiccia artigianale di manzo, sapientemente speziata e leggermente affumicata. Accompagnata da insalata di Cappuccio e salsa Ajvar.",
+      "Salsiccia balcanica sapientemente speziata e leggermente affumicata, accompagnata da insalata di cappuccio e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-05",
-    name: "MEZZALUNA (PLJESKAVICA SHARRI)",
-    price: 15.0,
-    allergen: [1, 7, 9],
+    name: "PLJESKAVICA SHARRI (MEZZALUNA)",
+    price: 15,
+    allergen: [1, 6, 7, 9, 10],
     description:
-      "Un ricco ripieno di mozzarella fusa, rifinita con una pioggia di formaggio grattugiato. Accompagnata da insalata di Cappuccio e salsa Ajvar.",
+      "Specialità artigianale di carne di manzo modellata a mano a forma di mezzaluna, ripiena di mozzarella e ricoperta da formaggio tipico grattugiato. Accompagnata da insalata di cappuccio e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-06",
-    name: "PLJESKAVICA (IL CARATTERE DEI BALCANI)",
-    price: 13.0,
-    allergen: [1, 9],
+    name: "PLJESKAVICA",
+    price: 13,
+    allergen: [1, 6, 7, 9, 10],
     description:
-      "Il grande classico: speziata con cura e grigliata fino a diventare una promessa di gusto. Accompagnata da insalata di Cappuccio e salsa Ajvar.",
+      "Hamburger artigianale di manzo speziato, accompagnato da insalata di cappuccio e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-07",
-    name: "WURSTEL (VISHLLE)",
+    name: "VIRSHLLE",
     price: 12.5,
-    allergen: [9, 12],
     description:
-      "Il tipico wurstel dei Balcani di manzo. Accompagnato da insalata di Cappuccio e salsa Ajvar.",
+      "Tipico Würstel di manzo leggermente piccante accompagnato da insalata di cappuccio e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-08",
     name: "SCAMONE DI MANZO",
     price: 19.5,
-    allergen: [9],
-    description:
-      "Tagliata di scamone, cotta alla griglia per preservarne i succhi e la morbidezza. Servita con patate fritte e salsa Ajvar.",
+    description: "Tagliata di scamone servita con patate fritte e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-09",
     name: "TAGLIATA DI POLLO",
     price: 13.5,
-    allergen: [9],
-    description:
-      "Tenero petto di pollo alla griglia, servita con patatine fritte e salsa Ajvar.",
+    frozen: true,
+    description: "Tenero petto di pollo alla griglia servito con patate fritte e salsa Ajvar.",
     category: categories.griglia,
   },
   {
     id: "gri-10",
     name: "TEGAMINO NADI",
     price: 14.5,
-    allergen: [7, 9],
+    allergen: [7],
+    frozen: true,
     description:
-      "Straccetti di pollo grigliati con salsa di Gjizë, ultimati al forno. Un piatto caldo e avvolgente, accompagnato da patatine fritte e salsa Ajvar.",
+      "Straccetti di pollo grigliati con un letto di salsa Gjizë, ultimati al forno accompagnato da patate fritte.",
     category: categories.griglia,
   },
   {
     id: "gri-11",
     name: "POLLETTO",
-    price: 15.5,
-    allergen: [7, 9],
-    description:
-      "Marinato e cotto lentamente sulla griglia. Accompagnato da patate fritte. (Mezza porzione 9,90€)",
+    size: {
+      id: "sz-gri-11",
+      sizes: [
+        { price: 15.5 },
+        { label: "MEZZA PORZIONE", price: 9.9 },
+      ],
+    },
+    frozen: true,
+    description: "Marinato e cotto lentamente al forno, accompagnato da patate fritte.",
     category: categories.griglia,
   },
   {
     id: "gri-12",
     name: "SOFRA NADI GRILL (PER DUE PERSONE)",
-    price: 45.0,
-    allergen: [1, 7, 9, 12],
+    price: 45,
+    allergen: [1, 6, 7, 8, 9, 10],
+    frozen: true,
     description:
-      "La nostra selezione più ricca: 8 Qebapa artigianali, 2 Suxhuk, 2 Vishlle, 2 filetti di pollo, Teglia Nadi e 2 tagli di scamone. Un banchetto servito con verdure grigliate e Dippers, Gjizë, Ajvar e salsa Nadi.",
+      "La nostra selezione più ricca: 10 Qebapa artigianali, 2 Suxhuk, 2 Virshlle, 2 filetti di pollo e 2 tagli di scamone. Il tutto servito con verdure grigliate, Dippers e salse Gjizë, Ajvar e Nadi.",
     category: categories.griglia,
   },
 
   {
     id: "seg-01",
     name: "LA DOLCEZZA DEI POMODORI (TAVË ME DOMATE)",
-    price: 4.5,
-    allergen: [9],
-    description:
-      "Pomodori, peperoni e riso stufati al forno con cipolla, paprika dolce e aromi. Una base ricca e accogliente che custodisce i sapori di una volta.",
+    price: 5.5,
+    vegetarian: true,
+    description: "Pomodori, peperoni, riso, stufati al forno.",
     category: categories.segreti,
   },
   {
     id: "seg-02",
-    name: "LA GENUINITÀ DELLE PATATE (TAVË ME PATATE)",
-    price: 4.5,
-    allergen: [3, 9],
-    description:
-      "Patate e riso uniti in una cottura lenta al forno, profumati da cipolla e aromi di casa. Un piatto genuino e ricco di sapore.",
+    name: "LA GENUINITÀ DELLE PATATE (TAVË ME KOMPIRA)",
+    price: 5.5,
+    vegetarian: true,
+    description: "Patate, riso con spezie stufati al forno.",
     category: categories.segreti,
   },
   {
     id: "seg-03",
     name: "LA CREMOSITÀ DEL KAJMAK",
-    price: 4.5,
-    allergen: [7, 9],
-    description:
-      "La nostra crema di panna leggermente sapida, insaporita con il nostro mix di spezie.",
+    price: 5,
+    allergen: [7],
+    vegetarian: true,
+    description: "Ricotta e panna con Philadelphia amalgamate.",
     category: categories.segreti,
   },
   {
     id: "seg-04",
     name: "L'INTENSITÀ DEL GJIZË",
-    price: 4.5,
-    allergen: [7, 9],
-    description: "Ricotta e panna amalgamate con formaggio tipico e spezie.",
+    price: 5,
+    allergen: [7],
+    vegetarian: true,
+    description: "Ricotta e formaggio tipico amalgamato con panna.",
     category: categories.segreti,
   },
 
   {
     id: "bur-01",
     name: "NADI BURGER",
-    price: 15.0,
-    allergen: [1, 3, 7],
+    price: 15.5,
+    allergen: [1, 3, 6, 7, 9, 10],
     description:
-      "Doppio hamburger, cheddar, peperoni e cipolla grigliata, uovo, pomodoro, insalata. Servito con patate Dippers e salsa Nadi.",
+      "Doppio hamburger di manzo preparato artigianalmente da noi, cheddar, peperoni e cipolla grigliata, uovo, pomodoro, insalata. Servito con patate Dippers e salsa Nadi.",
     category: categories.hamburger,
   },
   {
     id: "bur-02",
     name: "CLASSIC BURGER",
-    price: 14.5,
-    allergen: [1, 7],
+    price: 13.5,
+    allergen: [1, 3, 6, 7, 9, 10],
     description:
-      "Hamburger, cheddar fuso, insalata, pomodoro. Servito con patate fritte e salsa Nadi.",
+      "Hamburger di manzo preparato artigianalmente da noi, cheddar fuso, insalata, pomodoro. Servito con patate fritte e salsa Nadi.",
     category: categories.hamburger,
   },
   {
     id: "bur-03",
-    name: "LIPINJA BURGER",
-    price: 13.5,
-    allergen: [1, 7],
+    name: "PLJESKAVICA BURGER",
+    price: 14.5,
+    allergen: [1, 3, 6, 7, 9, 10],
     description:
-      "Pane dei Balcani, hamburger, cavolo di Cappuccio, pomodoro, cetriolo, cipolla, salsa Nadi. Servito con patate fritte.",
+      "Pane Lipinja con salsa Ajvar, hamburger di manzo preparato artigianalmente da noi, cavolo cappuccio, pomodoro, cetriolo e cipolla - verdure condite con aceto di mele - con salsa Nadi e patate fritte.",
     category: categories.hamburger,
   },
   {
     id: "bur-04",
     name: "PULBURGER",
-    price: 13.0,
-    allergen: [1, 7],
+    price: 13,
+    allergen: [1, 3, 7],
+    frozen: true,
     description:
       "Petto di pollo, cheddar, insalata, pomodoro, salsa maionese, salsa Nadi. Servito con patate fritte.",
     category: categories.hamburger,
@@ -275,6 +263,7 @@ export const menuItems: MenuItem[] = [
     name: "CHICKEN BURGER",
     price: 12.5,
     allergen: [1, 3, 7],
+    frozen: true,
     description:
       "Cotoletta di pollo, cheddar fuso, insalata, pomodoro, salsa Nadi. Servito con patate fritte.",
     category: categories.hamburger,
@@ -282,84 +271,64 @@ export const menuItems: MenuItem[] = [
 
   {
     id: "pit-01",
-    name: "TRADIZIONE DORATA (GJIZË)",
+    name: "PITE CON RICOTTA (GJIZË)",
     price: 11.5,
     allergen: [1, 7],
-    description:
-      "Un classico intramontabile: farcitura ricca a base di Gjizë in strati di pasta fillo tirata a mano con pazienza infinita.",
+    vegetarian: true,
+    description: "Farcitura ricca a base di ricotta tipica.",
     category: categories.pite,
   },
   {
     id: "pit-02",
-    name: "PITE AGLI SPINACI",
+    name: "PITE CON SPINACI",
     price: 11.9,
     allergen: [1, 7],
-    description:
-      "Spinaci freschi saltati con cipolla dorata e un cuore cremoso di Gjizë.",
+    vegetarian: true,
+    description: "Spinaci freschi con cipolla soffritta e Gjizë.",
     category: categories.pite,
   },
   {
     id: "pit-03",
-    name: "SAPORE ROBUSTO (MISH)",
+    name: "PITE CON CARNE (MISH)",
     price: 13.5,
-    allergen: [1, 9],
-    description:
-      "Per gli amanti della carne: manzo macinato, cotto lentamente con cipolla e una miscela di spezie.",
+    allergen: [1, 7],
+    description: "Manzo macinato con cipolla e spezie.",
     category: categories.pite,
   },
   {
     id: "pit-04",
-    name: "VILLAGGIO (PORRI)",
+    name: "PITE CON PORRI",
     price: 11.9,
     allergen: [1, 7],
-    description:
-      "La dolcezza dei porri freschi stufati incontra la sapidità della Gjizë e della cipolla soffritta. Una combinazione rustica e avvolgente.",
+    vegetarian: true,
+    description: "Porri freschi stufati, cipolla soffritta e Gjizë.",
     category: categories.pite,
   },
 
   {
     id: "stu-01",
-    name: "PASUL (L'ABBRACCIO DELLA TRADIZIONE)",
-    price: 13.0,
-    allergen: [1, 9, 12],
+    name: "PASUL",
+    price: 13,
+    allergen: [1],
     description:
       "Lo stufato della tradizione familiare. Fagioli bianchi e carne affumicata artigianale cotti a fuoco lento. Un piatto genuino, dal sapore morbido.",
     category: categories.stufati,
   },
   {
     id: "stu-02",
-    name: "GULLASH (L'ANIMA SPEZIATA)",
+    name: "GULLASH",
     price: 12.5,
-    allergen: [1, 9],
-    description:
-      "Carne di manzo stufata a fuoco lento tra spezie e aromi intensi.",
+    allergen: [1],
+    description: "Carne di manzo stufata a fuoco lento tra spezie e aromi intensi.",
     category: categories.stufati,
   },
 
   {
     id: "kid-01",
     name: "MINI NADI (4 QEBAPA)",
-    price: 7.0,
-    allergen: [1, 9],
-    description:
-      "Quattro piccoli cevapcici grigliati, serviti con patatine fritte.",
-    category: categories.bambini,
-  },
-  {
-    id: "kid-02",
-    name: "MINI NUGGETS (5 PEZZI)",
-    price: 6.5,
-    allergen: [1, 3, 9],
-    description:
-      "Cinque croccanti nuggets di pollo serviti con patatine fritte.",
-    category: categories.bambini,
-  },
-  {
-    id: "kid-03",
-    name: "MINI HAMBURGER",
-    price: 6.5,
-    allergen: [1, 7, 9],
-    description: "Hamburger di manzo, formaggio fuso e patatine fritte.",
+    price: 7,
+    allergen: [1, 6, 7, 9, 10],
+    description: "Quattro piccoli cevapcici grigliati, serviti con patatine fritte.",
     category: categories.bambini,
   },
   {
@@ -367,26 +336,33 @@ export const menuItems: MenuItem[] = [
     name: "MINI ITALIAN CHICKEN",
     price: 6.5,
     allergen: [1, 3, 7, 9],
+    frozen: true,
     description:
       "Panino con cotoletta di pollo impanata, pomodoro, lattuga e maionese, accompagnato da patatine fritte.",
     category: categories.bambini,
   },
   {
-    id: "kid-05",
-    name: "MINI WÜRSTEL",
+    id: "kid-02",
+    name: "MINI NUGGETS (5 PEZZI)",
     price: 6.5,
-    allergen: [9],
-    description: "Wurstel di pollo grigliato servito con patatine fritte.",
+    allergen: [1, 3, 9],
+    frozen: true,
+    description: "Cinque croccanti nuggets di pollo serviti con patatine fritte.",
+    category: categories.bambini,
+  },
+  {
+    id: "kid-03",
+    name: "MINI HAMBURGER",
+    price: 6.5,
+    allergen: [1, 6, 7, 9, 10],
+    description:
+      "Hamburger di manzo preparato artigianalmente da noi, formaggio fuso e patatine fritte.",
     category: categories.bambini,
   },
 
   {
     id: "sld-01",
     name: "INSALATA RUSTICA",
-    description:
-      "Una base ricca di pomodoro, cetriolo, lattuga, cipolla, peperoni e mais, completata da cubetti di formaggio saporito.",
-    allergen: [7, 9],
-    category: categories.salads,
     size: {
       id: "sz-01",
       sizes: [
@@ -394,66 +370,71 @@ export const menuItems: MenuItem[] = [
         { label: "GRANDE", price: 11.5 },
       ],
     },
+    allergen: [7, 9],
+    description:
+      "Una base ricca di pomodoro, cetriolo, lattuga, cipolla, peperoni e mais, completata da cubetti di formaggio saporito.",
+    category: categories.salads,
   },
   {
     id: "sld-02",
     name: "SHOPE",
+    size: {
+      id: "sz-02",
+      sizes: [
+        { label: "SINGOLA", price: 5 },
+        { label: "GRANDE", price: 10.8 },
+      ],
+    },
     allergen: [7, 9],
     description:
       "La classica insalata balcanica con pomodori, cetrioli, e una generosa pioggia di formaggio tipico grattugiato.",
     category: categories.salads,
-    size: {
-      id: "sz-02",
-      sizes: [
-        { label: "SINGOLA", price: 5.0 },
-        { label: "GRANDE", price: 10.8 },
-      ],
-    },
   },
   {
     id: "sld-03",
     name: "CAVOLO CAPPUCCIO",
+    size: {
+      id: "sz-03",
+      sizes: [
+        { label: "SINGOLA", price: 5 },
+        { label: "GRANDE", price: 10.5 },
+      ],
+    },
     allergen: [9, 12],
     description:
       "Cavolo bianco tagliato finemente, pomodori freschi e il condimento della tradizione con olio EVO e aceto.",
     category: categories.salads,
-    size: {
-      id: "sz-03",
-      sizes: [
-        { label: "SINGOLA", price: 5.0 },
-        { label: "GRANDE", price: 10.5 },
-      ],
-    },
   },
   {
     id: "sld-04",
     name: "INSALATA COME A CASA",
+    size: {
+      id: "sz-04",
+      sizes: [
+        { label: "SINGOLA", price: 5 },
+        { label: "GRANDE", price: 11.5 },
+      ],
+    },
     allergen: [9, 12],
     description:
       "Ortaggi freschi serviti al naturale, proprio come sulle tavole di una volta: pomodori, cetrioli, cipolla di Tropea, porro e peperoni. Servita senza condimento, con una ciotolina di sale.",
     category: categories.salads,
-    size: {
-      id: "sz-04",
-      sizes: [
-        { label: "SINGOLA", price: 5.0 },
-        { label: "GRANDE", price: 11.5 },
-      ],
-    },
   },
   {
     id: "sld-05",
     name: "PETSALAT",
     price: 12.5,
-    allergen: [3, 7, 9, 10],
+    allergen: [3, 7, 10],
+    frozen: true,
     description:
-      "Un'insalata mista completa con tenero petto di pollo grigliato e l'accompagnamento con la salsa French.",
+      "Un’insalata mista completa con tenero petto di pollo grigliato e l'accompagnamento con la salsa French.",
     category: categories.salads,
   },
 
   {
     id: "dsrt-01",
-    name: "BAKLAVA (L'ORO DEI SULTANI)",
-    price: 6.0,
+    name: "BAKLAVA",
+    price: 6,
     allergen: [1, 3, 7, 8],
     description:
       "Sottili strati di pasta fillo artigianale, noci e miele. Un classico croccante e senza tempo.",
@@ -461,17 +442,17 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: "dsrt-02",
-    name: "TRILEQE (LA NUVOLA CREMOSA)",
-    price: 5.0,
-    allergen: [1, 3, 7, 8],
+    name: "TRILEQE",
+    price: 5,
+    allergen: [1, 3, 7],
     description:
       "Soffice pan di spagna bagnato ai tre latti con un goloso strato di caramello. Una nuvola vellutata.",
     category: categories.desserts,
   },
   {
     id: "dsrt-03",
-    name: "TORTA DELLA NONNA",
-    price: 5.0,
+    name: "DOLCE DELLA SETTIMANA",
+    price: 5,
     allergen: [1, 3, 7, 8],
     description:
       "Dolce semplice e genuino che profuma di casa. Il calore della tradizione in ogni morso.",

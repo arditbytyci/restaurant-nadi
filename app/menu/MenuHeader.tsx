@@ -143,11 +143,10 @@ const MenuHeader: React.FC<MenuHeaderProps> = ({ mode, onToggle }) => {
         </motion.button>
 
         <a
-          href="/menu-nadi.pdf"
-          download
+          href="#allergeni"
           className="border-b border-secondary/35 pb-1 text-xs font-light uppercase tracking-[0.28em] text-secondary/75 transition hover:border-secondary hover:text-secondary lg:text-sm"
         >
-          Scarica il menu PDF
+          Informativa allergeni
         </a>
       </div>
     </section>

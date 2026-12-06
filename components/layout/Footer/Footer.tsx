@@ -64,10 +64,10 @@ export const Footer = () => {
                   </a>
 
                   <a
-                    href="mailto:restaurant.nadi.contact@gmail.com"
+                    href="mailto:nadi.sapori@gmail.com"
                     className="block break-words transition hover:text-background"
                   >
-                    restaurant.nadi.contact@gmail.com
+                    nadi.sapori@gmail.com
                   </a>
                 </div>
               </div>

@@ -1,10 +1,12 @@
-import { SideItem } from "@/types/menu";
+import type { SideItem } from "@/types/menu";
 import { motion } from "framer-motion";
 import { formatMenuPrice } from "./formatPrice";
 
 type MenuSectionProps = {
   title: string;
   desc?: string;
+  note?: string;
+  hasFrozenProducts?: boolean;
   sides?: SideItem[];
   extras?: SideItem[];
   children: React.ReactNode;
@@ -37,6 +39,8 @@ const itemVariants = {
 const MenuSection = ({
   title,
   desc,
+  note,
+  hasFrozenProducts,
   children,
   sides,
   extras,
@@ -72,6 +76,14 @@ const MenuSection = ({
         >
           {children}
         </motion.div>
+        {note && (
+          <p className="text-center text-sm font-light lg:text-base">{note}</p>
+        )}
+        {hasFrozenProducts && (
+          <p className="text-center text-sm font-light lg:text-base">
+            * Prodotto congelato all&apos;origine.
+          </p>
+        )}
         {sides && sides.length > 0 && (
           <div className="flex flex-col items-center gap-2 text-center">
             <p className="text-xl font-semibold uppercase lg:text-2xl">

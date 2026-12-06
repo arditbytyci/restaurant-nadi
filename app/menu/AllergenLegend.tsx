@@ -1,6 +1,9 @@
 const AllergenLegend = () => {
   return (
-    <div className="flex flex-col space-y-10 border bg-primary p-5 text-left">
+    <div
+      id="allergeni"
+      className="flex scroll-mt-[var(--header-height)] flex-col space-y-10 border bg-primary p-5 text-left"
+    >
       <div>
         <h1 className="font-bold lg:text-lg">
           INFORMATIVA ALLERGENI ALIMENTARI
@@ -92,10 +95,10 @@ const AllergenLegend = () => {
         <p>11. Semi di sesamo e prodotti a base di semi di sesamo.</p>
         <p>
           12. Anidride solforosa e solfiti in concentrazioni superiori a 10
-          mg/kg o 10 mg/litro in termini di SO₂ totale.
+          mg/kg o 10 mg/litro in termini di $SO_2$ totale.
         </p>
         <p>13. Lupini e prodotti a base di lupini.</p>
-        <p>14. Molluschi e prodotti a base di molluschi.</p>
+        <p>14. Molluschi e prodotti a base di mollusch</p>
       </div>
     </div>
   );

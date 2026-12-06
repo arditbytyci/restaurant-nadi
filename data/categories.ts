@@ -1,66 +1,57 @@
-import { Category } from "@/types/menu";
+import type { Category } from "@/types/menu";
 
 export const categories: Record<string, Category> = {
   antipasti: {
     id: "cat-01",
-    title: "Antipasti: L'inizio del viaggio",
-    desc: `I nostri antipasti sono le colonne portanti della tradizione: portiamo in tavola l'autenticità della cucina balcanica, fatta per essere 
-condivisa. Spezzate e immergete il nostro pane caldo nei sapori più veri, spalmate le nostre creme e assaggiate ogni strato della nostra 
-storia. Godetevi questo inizio del viaggio.`,
+    title: "ANTIPASTI: L’INIZIO DEL VIAGGIO",
+    desc: "I nostri antipasti sono le colonne portanti della tradizione: portiamo in tavola l'autenticità della cucina balcanica, fatta per essere condivisa. Godetevi questo inizio del viaggio.",
   },
   griglia: {
     id: "gri-01",
-    title: "La Griglia",
-    desc: `l cuore del nostro viaggio: dove il fuoco incontra la tradizione per regalare carni succose, profumi intensi e il calore di
-un’accoglienza che non finisce ma
-La nostra carne 100% manzo, da due tagli selezionati macinati.`,
+    title: "LA GRIGLIA",
+    desc: "Il viaggio continua... portandovi a tavola i nostri piatti forti: carni selezionate e succose, con sapori intensi e il valore della condivisione.",
   },
   segreti: {
     id: "seg-01",
-    title: "I Segreti del Villaggio",
-    desc: `"Le radici del nostro sapore: le basi calde che profumano di casa e di tradizione.”
-Trasforma la tua griglia in un'esperienza unica: lascia che la carne si unisca al calore di queste ricette
-tipiche, preparate lentamente al forno proprio come facevano le nostre nonne. Tutte le basi vengono
-servite nelle nostre terrecotte calde.`,
+    title: "I SEGRETI DEL VILLAGGIO",
+    desc: "Piatti tradizionali cotti al forno, serviti in terracotta calda. Perfetti da abbinare alla carne per un'esperienza completa.",
     sides: [
-      { name: "Patatine fritte", price: 4.5 },
-      { name: "Dippers", price: 5.0 },
-      { name: "Verdure grigliate", price: 5.0 },
+      { name: "PATATE FRITTE", price: 4.5 },
+      { name: "DIPPERS", price: 5 },
+      { name: "VERDURE GRIGLIATE", price: 5 },
     ],
   },
   hamburger: {
     id: "hm-01",
-    title: "I Nostri Hamburger",
+    title: "I NOSTRI HAMBURGER",
     desc: "Un viaggio tra i classici, con il tocco autentico della nostra cucina.",
   },
   pite: {
     id: "pite-01",
-    title: "Il Pite (Il Cuore Della Nostra Tradizione)",
-    desc: `Più di una torta salata, è l'essenza stessa della nostra cucina.
-Strati sovrapposti di pasta fillo, tirata a mano con pazienza infinita.`,
+    title: "IL PITE",
+    desc: "Più di una torta salata: sottili strati di sfoglia tirata a mano e fatta in casa.",
+    note: "(Pite artigianale: disponibilità fino ad esaurimento).",
   },
   stufati: {
     id: "stf-01",
-    title: "Stufati (I TESORI DELLA COTTURA LENTA)",
-    desc: `Il tempo si ferma e il fuoco lento trasforma ingredienti semplici in capolavori di sapore. Piatti caldi e avvolgenti.`,
+    title: "STUFATI (I TESORI DELLA COTTURA LENTA)",
+    desc: "Il fuoco lento trasforma ingredienti semplici in capolavori di sapore. Piatti caldi e avvolgenti.",
   },
   bambini: {
     id: "bmb-01",
-    title: "Menu Bambini",
+    title: "MENÙ BAMBINI",
     extras: [
-      { name: "Salsa Nadi", price: "1.9" },
-      { name: "Salsa Ajvar", price: "1.9" },
+      { name: "SALSA NADI", price: 1.5 },
+      { name: "SALSA AJVAR", price: 1.5 },
     ],
   },
   salads: {
     id: "sld-01",
-    title: "LE NOSTE INSALATE: IL RESPIRO DELL'ORTO",
+    title: "LE NOSTRE INSALATE: IL RESPIRO DELL'ORTO",
   },
   desserts: {
     id: "dsrt-01",
-    title: "DOLCI: I TESORI DELLA DOLCEZZA",
-    desc: `Per queste specialità abbiamo scelto l'eccellenza di Burek_Time, che le prepara artigianalmente per noi per garantirvi il
-sapore più autentico.`,
+    title: "DOLCI",
   },
 
   draftBeer: {
@@ -71,6 +62,7 @@ sapore più autentico.`,
   bottleBeer: {
     id: "bbeer-02",
     title: "LE NOSTRE BIRRE IN BOTTIGLIA",
+    desc: "Birre bionde (33 cl)",
   },
   drinks: {
     id: "drk-01",
@@ -80,18 +72,18 @@ sapore più autentico.`,
     id: "appr-01",
     title: "APERITIVI & DRINK",
   },
-  grappe: {
-    id: "grpp-01",
-    title: "GRAPPE & DISTILLATI",
-  },
   caffe: {
     id: "cffe-01",
     title: "CAFFETTERIA",
   },
+  grappe: {
+    id: "grpp-01",
+    title: "GRAPPE & DISTILLATI",
+  },
   vinoSDC: {
     id: "vsdc-01",
     title: "VINO SFUSO DELLA CASA",
-    desc: "Bianco o Rosso",
+    desc: "Bianco, Rosso o Frizzante",
   },
   vinoRossi: {
     id: "vr-01",
@@ -100,5 +92,9 @@ sapore più autentico.`,
   vinoBianchi: {
     id: "vb-01",
     title: "I NOSTRI VINI BIANCHI",
+  },
+  bollicine: {
+    id: "bol-01",
+    title: "LE NOSTRE BOLLICINE",
   },
 };

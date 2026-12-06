@@ -3,9 +3,6 @@ import { drinkItems } from "@/data/drinks";
 import MenuItem from "./MenuItem";
 import MenuSection from "./MenuSection";
 
-const formatTitle = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
 const DrinksMenuContent = () => {
   const categoryList = Object.values(categories);
 
@@ -21,20 +18,13 @@ const DrinksMenuContent = () => {
         return (
           <MenuSection
             key={category.id}
-            title={formatTitle(category.title)}
+            title={category.title}
             desc={category.desc}
             sides={category.sides}
             extras={category.extras}
           >
             {items.map((item) => (
-              <MenuItem
-                key={item.id}
-                name={item.name}
-                price={item.price}
-                description={item.description}
-                allergen={item.allergen}
-                size={item.size}
-              />
+              <MenuItem key={item.id} item={item} />
             ))}
           </MenuSection>
         );
